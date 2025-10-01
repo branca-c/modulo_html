@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links</title>
+</head>
+
+<body>
+    <h1>INSERIMENTO DI LINKS</h1>
+    <h2>tag a con attributo href per indicare la risorsa che si vuuole caricare. I link sono elementi di tipo inline (si posizionano in maniera consecutiva uno accanto all'altro)</h2>
+
+    <ul>
+        <li id="primoLink">
+            <h3>Link che porta ad una pagina interna del sito del progetto 
+            aprendola nella stessa scheda del browser</h3>
+            <a href="immagini.html">Pagina immagini</a>
+        </li>
+        <li>
+            <h3>Link che porta ad una pagina interna del sito del progetto 
+            aprendola in una nuova scheda del browser (attributo target="blank")</h3>
+            <a href="headings.html" target="_blank">Titoli h1-h6</a>
+            <a href="liste.html">Liste</a>
+        </li>
+        <li>
+            <h3>Link che porta ad una pagina esterna al progetto</h3> 
+            <!--in questo caso ho inserito il link di un pdf ma di solito si copia e incolla il link della pagina dove voglia essere reindirizzati -->
+
+            <p>Acquista <a href="https://www.guidotommasi.it/uploads/2023/12/19/vitasegretadeipesci-sf.pdf" target="_blank">"La Vita Segreta dei Pesci</a></p>
+        </li>
+        <li>
+            <h3>Link che ricarica la pagina  (href="#")</h3>
+            <a href="#">Ricarica la pagina</a>
+        </li>
+        <li>
+            <h3>Link che riporta all'inizio della pagina (href="#top")</h3>
+            <a href="#top"><img src="ASSETS/MEDIA/tornaSu.jpeg" alt="Torna su" width="20px">Torna su</a>
+        </li>
+        <li>
+            <h3>Link bookmark o segnaposto (href="#nomeId") </h3>
+            <!-- Se per esempio voglio spostarmi nella sezione del primo link PRIMA devo aggiungere al titolo del primo link un attributo id="nomeId" POI nell'href del link scriverò href="#nomeId" dove nomeID è un valore arbitrario  che scelgo io. Ricorda che i valori degli ID non possono essere ripetuti nella stessa pagina-->
+            <a href="#primoLink">Vai al primo link</a>
+
+            <!-- Posso anche richiamare una sezione di un'altra pagina (interna o esterna al progetto) scrivendo dell'href l'url della pagina + #titolo4 -->
+            <a href="headings.html#titolo4" target="_blank">Titolo 4</a>
+        </li>
+        <li>
+            <h3>Link che permette di chiamare direttamente un numero telefonico (href="tel:+3922222222")</h3>
+            <a href="tel:+393286677356">Chiama Chiara</a>
+        </li>
+        <li>
+            <h3>Link che permette di aprire il client di posta predefinito con destinatario/ già impostato (href=mailto:chiara.branca1991@gmail.com, vincenzo.difranco@gmail.com")</h3>
+            <a href="mailto:chiara.branca1991@gmail.com">Scrivi a Chiara </a>
+        </li>
+        <li>
+            <h3>Link che permette di avviare una chat di whatsapp (href="https://wa.me/numeroDiTelefono")</h3>
+            <a href="https://wa.me/+393282591995">WhatsApp Vincenzo</a>
+        </li>
+        <li>
+            <h3>Apertura di un file</h3>
+            <a href="ASSETS/MEDIA/Introduzione_ux_ui.pdf" target="_blank">Apri la SuperGuida</a> <!--Apre il file nel browser-->
+        </li>
+        <li>
+            <h3>Effettuare il download di un file (attributo download) </h3>
+            <!-- Se valorizzo l'attributo download con un nome che scelgo io per il file funziona  scarica o preimposta il nome del file con quello originale -->
+            <a href="ASSETS/MEDIA/Introduzione_ux_ui.pdf" download="SuperGuidaUX-UI">Scarica la SuperGuida UX-UI</a>
+
+            <!--Se metto solo download scarica il file o apre la finestra in cui salvarlo a seconda delle impostazioni del browser -->
+            <a href="ASSETS/MEDIA/Introduzione_ux_ui.pdf"download>Scarica risorsa</a>
+        </li>
+    </ul>
+
+
+
+</body>
+</html>

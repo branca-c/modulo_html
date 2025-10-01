@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video</title>
+</head>
+
+<body> 
+    <h1>Come inserire un video</h1>
+
+    <h2>Video con sorgente interna al progetto e attributo controls</h2>
+        <video src="ASSETS/MEDIA/flowers.mp4" width="300px" controls></video>
+
+    <h2>Video con sorgente interna, controls e sorgenti fallthrough (ricorda di cancellare l'attributo src dal tag video) </h2>
+        <video width="300px" controls><!--Qui l'attributo SRC dopo video NON VA INSERITO-->
+            <source src="ASSETS/MEDIA/bears.mov">
+            <source src="ASSETS/MEDIA/bears.mp4">
+            <source src="ASSETS/MEDIA/bears.webpm">
+            Il tuo browser non è in grado di riprodurre il video
+        </video>
+
+    
+        <h2>Video con autoplay (richiede l'attributo muted)</h2>
+            <video src="ASSETS/MEDIA/flowers.mp4" width="300px" autoplay muted></video>
+
+
+        <h2>Video con autoplay in loop</h2>
+            <video src="ASSETS/MEDIA/flowers.mp4" width="300px" autoplay muted loop controls></video>
+
+        <h2>Video con immagine di copertina </h2>
+            <video src="ASSETS/MEDIA/bears.mp4"  width="300px"controls poster="ASSETS/MEDIA/copertinaVideoFiori.jpeg"></video>
+
+        <h2>Video embeddato da youtube</h2>
+            <iframe width="300" height="315" src="https://www.youtube.com/embed/2hf1wsp-OB4?si=xilo0dgeWWJhNEuy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+    
+            
+
+
+
+</body>
+
+</html>

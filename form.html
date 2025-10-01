@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+
+<body>
+    
+    <h1>I FORM</h1>
+
+    <h2>Modulo di iscrizione al corso xyz</h2>
+    <!-- Metodo GET: passa i parametri in chiaro (li rende visibili) nella url (sconsigliatissimo) -->
+    <!-- Metodo POST: passa i parametri criptati  (usato il 99% dei casi)-->
+
+    <!-- Sito per testare l'invio del form 
+        form https://httpbin.org/post
+        oppure https://httpbin.org/get -->
+
+    <form action="" method="get" novalidate> 
+    <!-- l'attr. NOVALIDATE annulla l'obbligo di validazione dei campi-->
+    <form action="pippo.php" method="post" novalidate> <!-- l'attr. NOVALIDATE annulla l'obbligo di validazione dei campi-->
+        <input type="hidden" name="form" value="paginax">
+        <input type="hidden" name="nomeCorso" value="xyz">
+    <fieldset> <!--Fieldset:raggruppa i campi del form -->
+        <legend>Dati personali</legend>
+            <div> <!--Il div ci serve per raggruppare i campi che ci interessano considerando che tutti i campi  di tipo input sono inline. Quindi tutto cio che segue sarà disposto su una nuova riga-->
+        <!-- se valorizzaimo la action con "" (stringa vuota) richiamiamo la pagina stessa-->
+            <label for="nome">Nome</label> <!-- il for di label deve essere valorizzato con l'id del campo a cui di riferisce-->
+            <input type="text" name="firstName" id="nome" placeholder="Inserisci Nome" autofocus required > <!--l'attr. autofocus permette -->
+
+            <label for="cognome">Cognome</label>
+            <input type="text" name="cognome" id="cognome" placeholder="Inserisci Cognome" required>
+            </div>
+
+            <div>
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" placeholder="Inserisci Email" required>
+
+            <label for="pwd">Password</label>
+            <input type="password" name="password" id="pwd" placeholder="Inserisci password">
+            </div>
+
+            <div>
+            <label for="eta">Età</label>
+            <input type="number" name="eta" id="eta" min="18" max="30">
+
+            <label for="nascita">Data di nascita</label>
+            <input type="date" name="nascita"   id="nascita">
+            
+            <label for="ora"></label>
+            <input type="time" name="ora" id="ora">
+
+            <label for="telefono">Tel.</label>
+            <input type="tel" name="telefono" id="telefono"> <!--per i numeri di telefono si puà usare anche input type="text"-->
+            </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Preferenze Corso</legend>
+            <div>
+                <span>Scegli il livello: </span>
+                <!-- i RADIO button sono mutuamente esclusivi, Questo è reso possibile dal fatto che condividono lo stesso name. 
+                se a name=""  attribuisco lo stesso valore (in questo caso "livello") l'input type radio fa si che una scelta escluda l'altra, nel caso il name="" fosse valorizzato per esempio con "base", "intermedio" o "avanzato" si potrebbero selezionare tutte le opzioni simultaneamente, ma non è quello che vogliamo -->
+                <label for="base">Base</label>
+                <input type="radio" name="livello" id="base" value="a"> <!--l'attr. value mi permette di sapere quale button è stato selezionato altrimenti cvedrei soltanto name=on nel caso di selezione oppure non vedrei niente nel caso di nessuna selezione -->
+                <label for="intermedio">Intermedio</label>
+                <input type="radio" name="livello" id="intermedio" value="b">
+                <label for="avanzato">Avanzato</label>
+                <input type="radio" name="livello" id="avanzato" value="c">
+
+                <!-- Pwer rendere obbligatoria la scelta di una opzione basta aggiungere l'attributo REQUIRED a uno dei tre radio -->
+
+                <!--  Per preselezionare un radio di default aggiungiamo l'attributo CHECKED -->
+            </div>
+
+            <div>
+                <span>A quali linguaggi sei interessato?</span>
+                <br>
+                <input type="checkbox" name="linguaggio" id="html" value="html">
+                <label for="html">HTML</label>
+                
+                <br>
+                <input type="checkbox" name="linguaggio" id="css" value="css">
+                <label for="css">CSS</label>
+                
+                <br>
+                <input type="checkbox" name="linguaggio" id="js" value="js">
+                <label for="js">Javascript</label>
+                
+                <br>
+                <input type="checkbox" name="linguaggio" id="php" value="php">
+                <label for="php">PHP</label>
+            </div>
+
+            <div>
+                <!-- MENU A TENDINA A SCELTA -->
+                <label for="giorno">Giorno preferito</label>
+                <select name="giorno" id="giorno">
+                    <option value="">Scegli un giorno</option> <!--E' consigliabile prevedere una option vuota in modo tale che la scelta dell'utente sia consapevole-->
+                    <option value="lu">Lunedì</option>
+                    <option value="ma">Martedì</option>
+                    <option value="me">Mercoledì</option>
+                    <option value="gio">Giovedì</option>
+                    <option value="ve">Venerdì</option>
+                    <option value="sab">Sabato</option>
+                </select>
+                <!-- E' importante ricordae che il valore passatp è quello definito in value non quello che biene visualizzato nella select -->
+                <!-- Per preselezionae una option usare selected -->
+            </div>
+
+            <!-- MENU A TENDINA A SCELTA MULTIPLA -->
+            <div>
+                <label for="orario">Fascia oraria</label>
+                <select name="orario" id="orario" multiple size="1"> <!-- il size determina quante optio devono essere aperte-->
+                    <option value="">Scegli la fascia orario</option>
+                    <option value="mattina">Mattina 9-12</option>
+                    <option value="pomeriggio">Pomeriggio 14-17</option>
+                    <option value="sera">Sera 19-22</option>
+                </select>
+            </div>
+    </fieldset>
+    <fieldset>
+        <legend>Note</legend>
+
+        <label for="note">Scrivi eventuali note</label> <br>
+        <textarea name="note" id="note" placeholder="Scrivi quello che ti viene in mente" cols="50" rows="10">
+
+        </textarea>
+
+
+    </fieldset>
+        <input type="submit" value="iscriviti">
+        <!-- <button>Iscriviti</button>   stessa cosa di input type="submit"-->
+        <input type="reset" value="Svuota campi">
+        <!-- Per disabilitare un campo si usa attributo DISABLED -->
+         <!-- Per rendere un campo di sola lettura si usa READONLY-->
+        
+
+    </form>
+
+    
+
+</body>
+
+
+</html>
